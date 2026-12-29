@@ -1,0 +1,56 @@
+pipeline:
+  name: ep1
+  identifier: ep1
+  projectIdentifier: harnesscicddemo
+  orgIdentifier: default
+  tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: account.Github
+        repoName: Harness-CI-CD-Zero-to-Hero
+        build: <+input>
+  stages:
+    - stage:
+        name: dev
+        identifier: dev
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          caching:
+            enabled: true
+            override: true
+          buildIntelligence:
+            enabled: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec:
+              nestedVirtualization: true
+              imageSpec:
+                imageName: ubuntu-24
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Hello-stage
+                  identifier: Hellostage
+                  spec:
+                    shell: Sh
+                    command: |-
+                      echo "--------------"
+                      echo "Hello-----------"
+                      echo "----------------"
+              - step:
+                  type: Run
+                  name: welcome-stage
+                  identifier: welcomestage
+                  spec:
+                    shell: Sh
+                    command: |-
+                      echo "--------------"
+                      echo "Welcome ------"
+                      echo "---------------"
