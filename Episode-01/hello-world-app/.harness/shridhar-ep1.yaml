@@ -4,12 +4,6 @@ pipeline:
   projectIdentifier: harnesscicddemo
   orgIdentifier: default
   tags: {}
-  properties:
-    ci:
-      codebase:
-        connectorRef: account.Github
-        repoName: Harness-CI-CD-Zero-to-Hero
-        build: <+input>
   stages:
     - stage:
         name: dev
@@ -21,7 +15,6 @@ pipeline:
           caching:
             enabled: true
             override: true
-            paths: []
           buildIntelligence:
             enabled: true
           platform:
@@ -37,23 +30,21 @@ pipeline:
             steps:
               - step:
                   type: Run
-                  name: Hello-stage
-                  identifier: Hellostage
+                  name: Run_1
+                  identifier: Run_1
                   spec:
                     shell: Sh
-                    command: |-
-                      echo "--------------"
-                      echo "Hello-----------"
-                      echo "----------------"
+                    command: echo "Hello world"
               - step:
                   type: Run
-                  name: welcome-stage
-                  identifier: welcomestage
+                  name: Run_2
+                  identifier: Run_2
                   spec:
                     shell: Sh
-                    command: |-
-                      echo "--------------"
-                      echo "Welcome ------"
-                      echo "---------------"
-          sharedPaths:
-            - ""
+                    command: echo "Hello shridhar"
+  properties:
+    ci:
+      codebase:
+        connectorRef: account.Github
+        repoName: shinu93/Harness-CI-CD-Zero-to-Hero
+        build: <+input>
