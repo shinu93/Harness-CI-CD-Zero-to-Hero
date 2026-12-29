@@ -23,7 +23,6 @@ pipeline:
           runtime:
             type: Cloud
             spec:
-              nestedVirtualization: true
               imageSpec:
                 imageName: ubuntu-24
           execution:
