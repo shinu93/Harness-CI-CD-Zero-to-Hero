@@ -21,6 +21,7 @@ pipeline:
           caching:
             enabled: true
             override: true
+            paths: []
           buildIntelligence:
             enabled: true
           platform:
@@ -54,3 +55,5 @@ pipeline:
                       echo "--------------"
                       echo "Welcome ------"
                       echo "---------------"
+          sharedPaths:
+            - ""
