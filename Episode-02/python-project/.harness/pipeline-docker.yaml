@@ -19,7 +19,7 @@ pipeline:
   ##################################################
   # CHANGE THIS: Your project ID
   ###################################################
-  projectIdentifier: HarnessCICDZerotoHero
+  projectIdentifier: harnesscicddemo
   ####################################################
   # CHANGE THIS: Your org name
   ###################################################
