@@ -16,8 +16,8 @@
 #
 # ============================================
 pipeline:
-  name: go-docker-delegate-pipeline
-  identifier: go_docker_delegate_pipeline
+  name: docker-delegate
+  identifier: _docker_delegate
   # CHANGE THIS: Your project ID
   projectIdentifier: harnesscicddemo
   # CHANGE THIS: Your org name
